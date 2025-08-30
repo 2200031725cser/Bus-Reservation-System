@@ -1,0 +1,18 @@
+{% extends 'myapp/base.html' %}
+{% block content %}
+<div class="container py-5">
+    <div class="card bg-gradient bg-success">
+        <div class="card-body text-center">
+            <h2 class="my-3 text-light">
+                Welcome to XYZ Liner Transit Corporation Bus Reservation
+            </h2>
+
+            <!-- Find Bus Button -->
+            <a href="{% url 'findbus' %}" 
+               class="btn btn-warning btn-lg mt-4">
+                🚌 Find Bus
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

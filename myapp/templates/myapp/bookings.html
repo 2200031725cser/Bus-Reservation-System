@@ -1,0 +1,113 @@
+{% extends 'myapp/base.html' %}
+{% block content %}
+<style>
+    body {
+        background: linear-gradient(135deg, #e3f2fd, #f8f9fa);
+    }
+    .alert-success {
+        background: linear-gradient(135deg, #28a745, #218838);
+        color: white;
+        border: none;
+        text-align: center;
+        padding: 20px;
+        border-radius: 10px !important;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+    .alert-success h3 {
+        font-weight: bold;
+        font-size: 1.6rem;
+    }
+    .btn {
+        margin: 10px;
+        padding: 12px 20px;
+        font-size: 1.1rem;
+        border-radius: 8px !important;
+        transition: 0.3s;
+    }
+    .btn-info {
+        background: linear-gradient(135deg, #17a2b8, #138496);
+        border: none;
+        color: white;
+    }
+    .btn-info:hover {
+        background: linear-gradient(135deg, #138496, #117a8b);
+    }
+    .btn-primary {
+        background: linear-gradient(135deg, #007bff, #0056b3);
+        border: none;
+    }
+    .btn-primary:hover {
+        background: linear-gradient(135deg, #0056b3, #004085);
+    }
+    .modal-content {
+        border-radius: 12px !important;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    }
+    .modal-header {
+        background: #007bff;
+        color: white;
+        border-radius: 12px 12px 0 0 !important;
+    }
+    .modal-title {
+        font-size: 1.4rem;
+        font-weight: bold;
+    }
+    .list-group-item {
+        font-size: 1.05rem;
+        padding: 12px 15px;
+    }
+    .list-group-item b {
+        color: #007bff;
+    }
+    .modal-footer .btn {
+        border-radius: 6px !important;
+    }
+</style>
+
+<div class="container py-5">
+    <div class="alert alert-success rounded-0 my-3">
+        <h3 class="mb-0">🎉 Your booking has been confirmed!</h3>
+    </div>
+    <div class="text-center">
+        <form action="{% url 'seebookings' %}" method="post">
+            {% csrf_token %}
+            <button type="button" class="btn btn-info col-lg-4 col-md-5 col-sm-6 col-xs-6" data-bs-toggle="modal" data-bs-target="#myModal">
+               View Details
+            </button>
+            <button type="submit" class="btn btn-primary col-lg-4 col-md-5 col-sm-6 col-xs-6">OK</button>
+        </form>
+    </div>
+</div>
+
+<!-- The Modal -->
+<div class="fade modal" id="myModal">
+    <div class="modal-dialog rounded-0 modal-dialog-centered">
+        <div class="modal-content rounded-0">
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h4 class="modal-title">📌 Booking Details</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <!-- Modal body -->
+            <div class="modal-body">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item"><b>Bus name:</b> {{book.bus_name}}</li>
+                    <li class="list-group-item"><b>Starting point:</b> {{book.source}}</li>
+                    <li class="list-group-item"><b>Destination point:</b> {{book.dest}}</li>
+                    <li class="list-group-item"><b>Number of seats:</b> {{book.nos}}</li>
+                    <li class="list-group-item"><b>Price:</b> ₹{{book.price}}</li>
+                    <li class="list-group-item"><b>Total Cost:</b> ₹{{cost}}</li>
+                    <li class="list-group-item"><b>Date:</b> {{book.date}}</li>
+                    <li class="list-group-item"><b>Time:</b> {{book.time}}</li>
+                </ul>
+            </div>
+
+            <!-- Modal footer -->
+            <div class="modal-footer py-1">
+                <button type="button" class="btn btn-secondary btn-sm rounded-0" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

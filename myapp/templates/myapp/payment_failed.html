@@ -1,0 +1,35 @@
+{% extends "myapp/base.html" %}
+{% block content %}
+<div style="max-width:600px; margin:50px auto; text-align:center; padding:30px; border-radius:15px; box-shadow:0 4px 10px rgba(0,0,0,0.1); background:#fff3f3;">
+
+    <h2 style="color:#dc3545; font-size:28px; margin-bottom:15px;">
+        ❌ Payment Failed
+    </h2>
+
+    <p style="font-size:18px; color:#333; margin-bottom:20px;">
+        Unfortunately, your payment could not be processed.<br>
+        Please try again or use a different payment method.
+    </p>
+
+    {% if order_id %}
+    <div style="margin:20px auto; text-align:left; display:inline-block; background:#fff; padding:15px 25px; border-radius:10px; border:1px solid #ddd;">
+        <p><strong>Order ID:</strong> {{ order_id }}</p>
+        <p style="color:#dc3545;"><strong>Reason:</strong> Verification failed</p>
+    </div>
+    {% endif %}
+
+    <div style="margin-top:30px;">
+        <!-- Retry Payment -->
+        <a href="{% url 'payment' %}" 
+           style="display:inline-block; margin:10px; padding:12px 25px; background:#28a745; color:#fff; text-decoration:none; border-radius:8px; font-size:16px;">
+           🔄 Retry Payment
+        </a>
+
+        <!-- Go Home -->
+        <a href="{% url 'home' %}" 
+           style="display:inline-block; margin:10px; padding:12px 25px; background:#007bff; color:#fff; text-decoration:none; border-radius:8px; font-size:16px;">
+           🏠 Go Back to Home
+        </a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "myapp/base.html" %}
+{% block content %}
+<div style="max-width:600px; margin:50px auto; text-align:center; padding:30px; border-radius:15px; box-shadow:0 4px 10px rgba(0,0,0,0.1); background:#f9f9f9;">
+
+    <h2 style="color:#28a745; font-size:24px; margin-bottom:20px;">
+        💳 Complete Your Payment
+    </h2>
+
+    <p style="margin-bottom:20px;">
+        Click the button below to proceed with Razorpay and complete your booking.
+    </p>
+
+    <button id="rzp-button"
+            style="padding:12px 25px; background:#28a745; color:white; border:none; border-radius:8px; font-size:16px; cursor:pointer;">
+        Pay Now
+    </button>
+
+</div>
+
+<!-- Razorpay Checkout Script -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+    var options = {
+        "key": "{{ razorpay_key_id }}",         // Correct context variable from Django
+        "amount": "{{ payment.amount }}",       // Amount in paise
+        "currency": "{{ payment.currency }}",   // e.g., "INR"
+        "name": "Bus Reservation System",
+        "description": "Ticket Payment",
+        "order_id": "{{ payment.id }}",         // Razorpay order ID
+        "handler": function (response){
+            // POST payment details to backend for verification
+            fetch("{% url 'payment_success' %}", {
+                method: "POST",
+                headers: {
+                    "X-CSRFToken": "{{ csrf_token }}",
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: new URLSearchParams({
+                    "razorpay_order_id": response.razorpay_order_id,
+                    "razorpay_payment_id": response.razorpay_payment_id,
+                    "razorpay_signature": response.razorpay_signature
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === "success") {
+                    // Redirect to success page only if backend verifies payment
+                    window.location.href = "{% url 'payment_success' %}?order_id=" 
+                        + data.order_id + "&payment_id=" + data.payment_id;
+                } else {
+                    alert("❌ Payment verification failed. Please try again.");
+                }
+            })
+            .catch(err => {
+                console.error("Payment verification error:", err);
+                alert("❌ Payment failed. Please try again.");
+            });
+        },
+        "theme": {
+            "color": "#28a745"
+        }
+    };
+
+    var rzp1 = new Razorpay(options);
+
+    document.getElementById('rzp-button').onclick = function(e){
+        rzp1.open();
+        e.preventDefault();
+    }
+</script>
+{% endblock %}
